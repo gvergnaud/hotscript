@@ -1,4 +1,5 @@
 import { Numbers as N, Numbers } from "../numbers/Numbers";
+import { Digit } from "../numbers/impl/utils";
 
 import {
   Apply,
@@ -674,6 +675,51 @@ export namespace Tuples {
       ? [...t1, ...t2]
       : never;
   }
+
+  type RepeatTen<tuple extends any[]> = [...tuple, ...tuple, ...tuple, ...tuple, ...tuple, ...tuple, ...tuple, ...tuple, ...tuple, ...tuple]
+
+  type RepeatOneToNine<item, amount extends Digit> = [
+    [],
+    [item],
+    [item, item],
+    [item, item, item],
+    [item, item, item, item],
+    [item, item, item, item, item],
+    [item, item, item, item, item, item],
+    [item, item, item, item, item, item, item],
+    [item, item, item, item, item, item, item, item],
+    [item, item, item, item, item, item, item, item, item],
+  ][amount]
+
+  type RepeatImpl<amount extends `${number}`, item, output extends any[] = []> = amount extends `${infer digit extends Digit}${infer rest extends `${number}`}` ? (RepeatImpl<rest, item, [...RepeatTen<output>, ...RepeatOneToNine<item, digit>]>) : output
+
+  /**
+   * Trick: `PartialApply` removes types like any for some reason that I don't understand,
+   * so pack the type to a list and unpack the item in the `Fn` 
+   * so it passes through `PartialApply`
+   * 
+   * also added a 0 at the end of the string literal 
+   * because the `RepeatImpl` can't access `rest` in the else case to expand the list for one last time
+   * so pad the digit so padding using a 0 makes it take the last digit and ignore the extra 0
+   * 
+   */
+  interface RepeatFn extends Fn {
+    return: this["arg1"] extends number ? RepeatImpl<`${this["arg1"]}0`, this["arg0"]["0"]> : never
+  }
+
+  /**
+   * Repeats an item into a new tuple, by an amount
+   * 
+   * @param item - The item to repeat
+   * @param amount - The amount to repeat the item
+   * @returns A tuple with {@link item} repeated {@link amount} times: [item, ...]
+   * @example
+   * 
+   * ```ts
+   * type Test0 = Call<Repeat<never>,10> // [never, never, never, never, never, never, never, never, never, never]
+   * ```
+   */
+  export type Repeat<item extends any|unset = unset, amount extends number|unset = unset> = PartialApply<RepeatFn, [[item], amount]>
 
   /**
    * Splits a tuple into two groups based on a predicate:
