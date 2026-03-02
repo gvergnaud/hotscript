@@ -304,18 +304,19 @@ describe("Tuples", () => {
   it("Repeat",() => {
     type res1 = Call<
       //    ^?
-      Tuples.Repeat<never, 10>
+      Tuples.Repeat,
+      any, 
+      10
     >
 
-    type test1 = Expect<Equal<res1, [never, never, never, never, never, never, never, never, never, never]>>
+    type test1 = Expect<Call<Booleans.And<Equal<res1[number],any>,Equal<res1["length"], 10>>>>  
 
-    type res2 = Call<
+    type res2 = Pipe<[1,2],
       //    ^?
-      Tuples.Repeat<[1, 2], 10>
+      [Tuples.Repeat<_, 3000>]
     >
     
-    type test2 = Expect<Equal<res2, [[1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2]]>>
-
+    type test2 = Expect<Call<Booleans.And<Equal<res2[number],[1,2]>,Equal<res2["length"], 3000>>>>
   })
 
   it("Partition", () => {

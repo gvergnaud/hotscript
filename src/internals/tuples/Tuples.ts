@@ -693,18 +693,8 @@ export namespace Tuples {
 
   type RepeatImpl<amount extends `${number}`, item, output extends any[] = []> = amount extends `${infer digit extends Digit}${infer rest extends `${number}`}` ? (RepeatImpl<rest, item, [...RepeatTen<output>, ...RepeatOneToNine<item, digit>]>) : output
 
-  /**
-   * Trick: `PartialApply` removes types like any for some reason that I don't understand,
-   * so pack the type to a list and unpack the item in the `Fn` 
-   * so it passes through `PartialApply`
-   * 
-   * also added a 0 at the end of the string literal 
-   * because the `RepeatImpl` can't access `rest` in the else case to expand the list for one last time
-   * so pad the digit so padding using a 0 makes it take the last digit and ignore the extra 0
-   * 
-   */
   interface RepeatFn extends Fn {
-    return: this["arg1"] extends number ? RepeatImpl<`${this["arg1"]}0`, this["arg0"]["0"]> : never
+    return: this["arg1"] extends number ? RepeatImpl<`${this["arg1"]}0`, this["arg0"]> : never //RepeatImpl<`${this["arg1"]}0`, this["arg0"]["0"]> : never
   }
 
   /**
@@ -717,9 +707,10 @@ export namespace Tuples {
    * 
    * ```ts
    * type Test0 = Call<Repeat<never>,10> // [never, never, never, never, never, never, never, never, never, never]
+   * 
    * ```
    */
-  export type Repeat<item extends any|unset = unset, amount extends number|unset = unset> = PartialApply<RepeatFn, [[item], amount]>
+  export type Repeat<item extends any|_|unset = unset, amount extends number|_|unset = unset> = PartialApply<RepeatFn, [item, amount]>
 
   /**
    * Splits a tuple into two groups based on a predicate:
