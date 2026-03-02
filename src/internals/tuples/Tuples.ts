@@ -694,7 +694,7 @@ export namespace Tuples {
   type RepeatImpl<amount extends `${number}`, item, output extends any[] = []> = amount extends `${infer digit extends Digit}${infer rest extends `${number}`}` ? (RepeatImpl<rest, item, [...RepeatTen<output>, ...RepeatOneToNine<item, digit>]>) : output
 
   interface RepeatFn extends Fn {
-    return: this["arg1"] extends number ? RepeatImpl<`${this["arg1"]}0`, this["arg0"]> : never //RepeatImpl<`${this["arg1"]}0`, this["arg0"]["0"]> : never
+    return: this["arg1"] extends number ? RepeatImpl<`${this["arg1"]}0` extends `${number}` ? `${this["arg1"]}0` : never, this["arg0"]> : never //RepeatImpl<`${this["arg1"]}0`, this["arg0"]["0"]> : never
   }
 
   /**
