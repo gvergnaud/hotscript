@@ -723,6 +723,26 @@ export namespace Tuples {
       : never;
   }
 
+  
+  /**
+   * Repeats an item into a new tuple, by an amount
+   *
+   * @param item - The item to repeat
+   * @param amount - The amount to repeat the item
+   * @returns A tuple with {@link item} repeated {@link amount} times: [item, ...]
+   * @example
+   *
+   * ```ts
+   * type Test0 = Call<Repeat<never>,10> // [never, never, never, never, never, never, never, never, never, never]
+   *
+   * ```
+   */
+  export type Repeat<
+    item extends any | _ | unset = unset,
+    amount extends number | _ | unset = unset
+  > = PartialApply<RepeatFn, [item, amount]>;
+
+
   /**
    * Splits a tuple into two groups based on a predicate:
    * - The first group contains elements predicate returns true for.
