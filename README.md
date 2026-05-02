@@ -214,6 +214,7 @@ type ElementFromSelector<T> = H.Pipe<T, [
   - [x] `Prepend<X, Tuple>`: Adds a type at the beginning of a tuple.
   - [x] `Append<X, Tuple>`: Adds a type at the end of a tuple.
   - [x] `Concat<T1, T2>`: Merges two tuples together.
+  - [x] `Repeat<Item, Amount>`: Repeates `Item` into a Tuple and repeats it to length `Amount`
   - [x] `Min<Tuple>`: Returns the minimum number in a list of number literal types.
   - [x] `Max<Tuple>`: Returns the maximum number in a list of number literal types.
   - [x] `Sum<Tuple>`: Add all numbers in a list of number literal types together.

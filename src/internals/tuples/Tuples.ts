@@ -1,4 +1,5 @@
 import { Numbers as N, Numbers } from "../numbers/Numbers";
+import { Digit } from "../numbers/impl/utils";
 
 import {
   Apply,
@@ -674,6 +675,73 @@ export namespace Tuples {
       ? [...t1, ...t2]
       : never;
   }
+
+    type RepeatTen<tuple extends any[]> = [
+    ...tuple,
+    ...tuple,
+    ...tuple,
+    ...tuple,
+    ...tuple,
+    ...tuple,
+    ...tuple,
+    ...tuple,
+    ...tuple,
+    ...tuple
+  ];
+
+  type RepeatOneToNine<item, amount extends Digit> = [
+    [],
+    [item],
+    [item, item],
+    [item, item, item],
+    [item, item, item, item],
+    [item, item, item, item, item],
+    [item, item, item, item, item, item],
+    [item, item, item, item, item, item, item],
+    [item, item, item, item, item, item, item, item],
+    [item, item, item, item, item, item, item, item, item]
+  ][amount];
+
+  type RepeatImpl<
+    amount,
+    item,
+    output extends any[] = []
+  > = amount extends `${infer digit extends Digit}${infer rest}`
+    ? RepeatImpl<
+        rest,
+        item,
+        [...RepeatTen<output>, ...RepeatOneToNine<item, digit>]
+      >
+    : output;
+
+  interface RepeatFn extends Fn {
+    return: this["arg1"] extends number
+      ? RepeatImpl<
+          `${this["arg1"]}` extends `${number}` ? `${this["arg1"]}` : never,
+          this["arg0"]
+        >
+      : never;
+  }
+
+  
+  /**
+   * Repeats an item into a new tuple, by an amount
+   *
+   * @param item - The item to repeat
+   * @param amount - The amount to repeat the item
+   * @returns A tuple with {@link item} repeated {@link amount} times: [item, ...]
+   * @example
+   *
+   * ```ts
+   * type Test0 = Call<Repeat<never>,10> // [never, never, never, never, never, never, never, never, never, never]
+   *
+   * ```
+   */
+  export type Repeat<
+    item extends any | _ | unset = unset,
+    amount extends number | _ | unset = unset
+  > = PartialApply<RepeatFn, [item, amount]>;
+
 
   /**
    * Splits a tuple into two groups based on a predicate:
