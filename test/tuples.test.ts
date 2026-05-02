@@ -301,6 +301,17 @@ describe("Tuples", () => {
     type test2 = Expect<Equal<res2, [1, 2, 3]>>;
   });
 
+  it("Repeat", () => {
+    type res1 = Call<Tuples.Repeat<1>, 3>;
+    //    ^?
+    type test1 = Expect<Equal<res1, [1,1,1]>>;
+
+    type res2 = Call<Tuples.Repeat<never, 2000>>;
+    //    ^?
+    type test2_1 = Expect<Equal<res2[number], never>>;
+    type test2_2 = Expect<Equal<res2["length"], 2000>>;
+  });
+
   it("Partition", () => {
     type res1 = Call<
       //    ^?
