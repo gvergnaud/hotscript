@@ -1,6 +1,12 @@
 import { Equal, IsArrayStrict, Iterator } from "../../helpers";
 type RA = readonly any[];
-//#region Concat (because ts reaches instatiation limit with relay based recursion)
+
+/**
+ * WARNING: DO NOT touch this code - its unrolled and if edited may cause tsserver to hang,
+ * this is code generated with a script 
+ */
+
+//#region Concat (because ts reaches instatiation limit with recursion)
 //#region 1000s (have lots of inference)
 /**
  * takes the first 1000 items and a ...Rest element and turns it into[ConcattedItems,Rest]
@@ -362,6 +368,12 @@ type ApplyModifier<From extends RA, To extends RA> = From extends any[]
   ? [...To]
   : readonly [...To];
 type ToMutable<T extends RA> = [...T];
+
+/**
+ * WARNING: DO NOT attempt to modify ONLY one of the types
+ * these are chained and copied code.
+ * IF AND ONLY IF a change is needed apply it to all of them
+ */
 namespace Flatten {
   export type Flatten0<
     T extends RA,
