@@ -369,7 +369,7 @@ type Peel<T extends RA> = PeelLeft<T> extends [
     ? PeeledLeft
     : IsArrayStrict<Right> extends true
     ? [...PeeledLeft, Right]
-    : PeelRight<Right> extends [[infer Middle extends RA], ...infer PeeledRight]
+    : PeelRight<Right> extends [infer Middle extends RA, ...infer PeeledRight]
     ? [...PeeledLeft, ...Middle, ...PeeledRight]
     : never
   : never;
