@@ -243,7 +243,6 @@ type PeelLeft<T extends RA> = IsArrayStrict<T> extends true
       : never
     : never
   : never;
-type Tes = PeelLeft<[1, 2, 3, ...any[]]>;
 //#endregion
 //#endregion
 //#region Peel Right
