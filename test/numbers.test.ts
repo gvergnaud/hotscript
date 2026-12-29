@@ -133,6 +133,11 @@ describe("Numbers", () => {
   });
 
   describe("Negate", () => {
+    it("preserves zero literals", () => {
+      type test1 = Expect<Equal<Call<Numbers.Negate<0>>, 0>>;
+      type test2 = Expect<Equal<Call<Numbers.Negate, 0n>, 0n>>;
+    });
+
     it("can be called without any pre-filled arguments", () => {
       type res1 = Call<Tuples.Map<Numbers.Negate>, [1, 2, 3]>;
       //    ^?
