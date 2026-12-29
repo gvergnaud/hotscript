@@ -184,7 +184,6 @@ type ElementFromSelector<T> = H.Pipe<T, [
   - [x] `MapReturnType<Fn, FunctionType>`: Transform the return type of a function type using an `Fn`.
   - [x] `MapParameters<Fn, FunctionType>`: Transform the tuple of parameters of a function type using an `Fn`.
 - [x] Tuples
-  - [x] `Create<X> -> [X]`: Create a unary tuple from a type.
   - [x] `Partition<Fn, Tuple>`: Using a predicate `Fn`, turn a list of types into two lists `[Passing[], Rejected[]]`.
   - [x] `IsEmpty<Tuple>`: Check if a tuple is empty.
   - [x] `Zip<...Tuple[]>`: Zips several tuples together. For example. it would turn `[[a,b,c], [1,2,3]]` into `[[a, 1], [b, 2], [c, 3]]`.
@@ -212,7 +211,7 @@ type ElementFromSelector<T> = H.Pipe<T, [
   - [x] `ToUnion<Tuple>`: Turns a tuple into a union of elements.
   - [x] `ToIntersection<Tuple>`: Turns a tuple into an intersection of elements.
   - [x] `Prepend<X, Tuple>`: Adds a type at the beginning of a tuple.
-  - [x] `Append<X, Tuple>`: Adds a type at the end of a tuple.
+  - [x] `Append<X, Tuple>`: Adds a type at the end of a tuple. For example, `Call<Tuples.Append<"x">, []>` produces `["x"]`.
   - [x] `Concat<T1, T2>`: Merges two tuples together.
   - [x] `Min<Tuple>`: Returns the minimum number in a list of number literal types.
   - [x] `Max<Tuple>`: Returns the maximum number in a list of number literal types.
