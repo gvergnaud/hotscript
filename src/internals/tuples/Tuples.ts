@@ -831,8 +831,8 @@ export namespace Tuples {
   >;
 
   /**
-   * Group values in a tuple into an object, using a predicate
-   * to compute the key of each group.
+   * Group values in a tuple by a function that returns a property key.
+   * For a boolean predicate, convert its result to a string first.
    * @param fn - function applied to all values in the tuple to get a key.
    * @param tuple - A list of element
    * @returns an object containing a list of element for each key.
@@ -842,9 +842,11 @@ export namespace Tuples {
    *   return: this["arg0"] extends number ? true : false;
    * }
    *
-   * type T0 = Call<Tuples.GroupBy<IsNumber>, [1, "str", 2]>;
+   * type ByNumber = ComposeLeft<[IsNumber, Strings.ToString]>;
+   * type T0 = Call<Tuples.GroupBy<ByNumber>, [1, "str", 2]>;
    * //   ^? { true: [1, 2], false: ["str"] }
-   * type T2 = Call<Tuples.GroupBy<Strings.StartsWith<"a">>, ["alice", "bob", "carl"]>;
+   * type ByPrefix = ComposeLeft<[Strings.StartsWith<"a">, Strings.ToString]>;
+   * type T2 = Call<Tuples.GroupBy<ByPrefix>, ["alice", "bob", "carl"]>;
    * //   ^? { true: ["alice"], false: ["bob", "carl"] }
    * ```
    */
